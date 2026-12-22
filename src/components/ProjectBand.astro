@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+
+const { project } = Astro.props;
+const { name, summary, credit, link, picture, pictureAlt, tilt, colours } = project;
+---
+
+<section
+  style={{
+    '--background': colours.background,
+    '--title': colours.title,
+    '--text': colours.text,
+    '--tilt': `${tilt}deg`,
+  }}
+>
+  <div class="words">
+    <h2>{name}</h2>
+    <p class="summary">{summary}</p>
+    <p class="credit">
+      {credit}
+      {link && <a href={link} aria-label={`See the ${name} code on GitHub`}>See the code</a>}
+    </p>
+  </div>
+  <Image
+    class="picture"
+    src={picture}
+    alt={pictureAlt}
+    quality={95}
+    widths={[200, 400, 800]}
+    sizes="(max-width: 548px) 170px, (max-width: 1290px) 31vw, 400px"
+  />
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: 24px var(--gutter);
+    background: var(--background);
+    color: var(--text);
+  }
+
+  .words {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
+  h2 {
+    color: var(--title);
+    font: 400 clamp(38px, 7.4vw, 104px) / 0.95 var(--font-display);
+  }
+
+  .summary {
+    max-width: 27em;
+    margin-top: clamp(14px, 2.2vw, 30px);
+    font-size: clamp(18px, 1.7vw, 22px);
+    text-wrap: pretty;
+  }
+
+  .credit {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .credit a {
+    display: inline-block;
+    padding: 10px 0;
+    margin-left: 0.4em;
+    font-weight: 700;
+  }
+
+  .picture {
+    width: clamp(170px, 31vw, 400px);
+    height: auto;
+    aspect-ratio: 1;
+    margin-left: auto;
+    border-radius: 24%;
+    transform: rotate(var(--tilt));
+    transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  @media (hover: hover) {
+    section:hover .picture {
+      transform: rotate(0deg) scale(1.05);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .picture {
+      transition: none;
+    }
+  }
+</style>

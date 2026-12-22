@@ -1,0 +1,40 @@
+:root {
+  --pink: #ffc3d6;
+  --red: #e3261b;
+  --wine: #5a0f2c;
+  --gutter: clamp(18px, 5vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--pink);
+  color: var(--wine);
+  font: 500 18px/1.45 var(--font-body);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}

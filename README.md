@@ -1,12 +1,33 @@
-# React + Vite
+# samjoy.co.uk
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sam Joy's site: things Sam has made. Built with [Astro](https://astro.build).
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm test         # the letter bounce
+npm run build    # writes the finished site to dist/
+```
 
-## Expanding the ESLint configuration
+## Add a project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Put a square picture in `src/assets/projects/`.
+2. Copy a file in `src/content/projects/` and change the details. `order` sets where it appears and `link` is optional.
+
+The build fails with a clear message if a detail is missing.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `src/pages/index.astro` | The home page |
+| `src/links.js` | Links in the footer |
+| `src/components/` | The bouncy name and the project bands |
+| `src/scripts/letter-springs.js` | How the letters move (tested, no browser needed) |
+| `src/scripts/bouncy-name.js` | Connects that movement to the page |
+
+## Publishing
+
+Merging to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes the site.
