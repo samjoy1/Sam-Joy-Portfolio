@@ -1,0 +1,71 @@
+---
+const words = ['Sam', 'Joy'];
+---
+
+<header>
+  <h1 aria-label={words.join(' ')} data-bouncy-name>
+    {
+      words.map((word) => (
+        <span class="word" aria-hidden="true">
+          {[...word].map((letter) => (
+            <span class="letter" data-letter>
+              {letter}
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </h1>
+  <p class="hint">Go on, pull a letter.</p>
+</header>
+
+<script>
+  import { startBouncyName } from '../scripts/bouncy-name.js';
+
+  startBouncyName(document.querySelector('[data-bouncy-name]'));
+</script>
+
+<style>
+  header {
+    padding: clamp(20px, 3vw, 38px) var(--gutter) clamp(24px, 4vw, 48px);
+  }
+
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.04em 0.2em;
+    padding-bottom: 0.22em;
+    color: var(--red);
+    font: 400 clamp(110px, 22vw, 420px) / 0.8 var(--font-display);
+  }
+
+  @media (min-width: 376px) {
+    h1 {
+      font-size: clamp(130px, 22vw, 420px);
+    }
+  }
+
+  .word {
+    display: flex;
+  }
+
+  .letter {
+    display: block;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .letter:active {
+    cursor: grabbing;
+  }
+
+  .hint {
+    margin-top: clamp(20px, 3vw, 38px);
+    text-align: center;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 700;
+  }
+</style>
