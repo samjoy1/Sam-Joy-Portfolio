@@ -18,7 +18,7 @@ const { name, summary, credit, link, picture, pictureAlt, tilt, colours } = proj
     <p class="summary">{summary}</p>
     <p class="credit">
       {credit}
-      {link && <a href={link} aria-label={`See the ${name} code on GitHub`}>See the code</a>}
+      {link && <a href={link.url} aria-label={`${link.text}: ${name}`}>{link.text}</a>}
     </p>
   </div>
   <Image
@@ -33,6 +33,7 @@ const { name, summary, credit, link, picture, pictureAlt, tilt, colours } = proj
 
 <style>
   section {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -70,6 +71,13 @@ const { name, summary, credit, link, picture, pictureAlt, tilt, colours } = proj
     padding: 10px 0;
     margin-left: 0.4em;
     font-weight: 700;
+  }
+
+  .credit a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
   }
 
   .picture {

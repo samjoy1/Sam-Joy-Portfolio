@@ -1,0 +1,181 @@
+---
+import { describe, legs, matchesWhereAllLanded } from '../scripts/example-bet.js';
+
+const everyLeg = legs.map(({ id }) => id);
+const landed = matchesWhereAllLanded(everyLeg);
+---
+
+<section data-example-bet>
+  <div class="words">
+    <h2>Three likely legs, one unlikely bet</h2>
+    <p>
+      Each part of a bet is called a leg. In this example, each of these three happened in 7 of a
+      team’s last 10 matches, so putting them together looks like a good idea.
+    </p>
+    <p>Switch them on and off to see how often they happened in the same match.</p>
+    <div class="legs" role="group" aria-label="Legs in the bet">
+      {
+        legs.map(({ id, name }) => (
+          <button type="button" aria-pressed="true" data-leg={id}>
+            {name}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="record">
+    <p class="result" aria-live="polite">
+      <span class="count"><span data-count>{landed.filter(Boolean).length}</span> of 10</span>
+      <span data-description>{describe(everyLeg)}</span>
+    </p>
+    <ol aria-hidden="true">
+      {
+        landed.map((match) => (
+          <li data-match data-landed={String(match)}>
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { describe, matchesWhereAllLanded } from '../scripts/example-bet.js';
+
+  const example = document.querySelector('[data-example-bet]');
+  const buttons = [...example.querySelectorAll('[data-leg]')];
+  const matches = [...example.querySelectorAll('[data-match]')];
+
+  function update() {
+    const chosen = buttons
+      .filter((button) => button.getAttribute('aria-pressed') === 'true')
+      .map((button) => button.dataset.leg);
+    const landed = matchesWhereAllLanded(chosen);
+    matches.forEach((match, i) => {
+      match.dataset.landed = String(landed[i]);
+    });
+    example.querySelector('[data-count]').textContent = landed.filter(Boolean).length;
+    example.querySelector('[data-description]').textContent = describe(chosen);
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+      update();
+    });
+  });
+</script>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px clamp(32px, 6vw, 88px);
+    padding: clamp(44px, 7vw, 96px) var(--gutter);
+    background: #f5d45e;
+    color: #1b2b24;
+  }
+
+  .words {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .words p {
+    max-width: 32em;
+  }
+
+  .legs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  button {
+    min-height: 48px;
+    padding: 8px 20px;
+    border: 3px solid #1b2b24;
+    border-radius: 999px;
+    background: transparent;
+    color: #1b2b24;
+    font: 700 17px/1.2 var(--font-body);
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  button[aria-pressed='true'] {
+    background: #1b2b24;
+    color: #f5d45e;
+  }
+
+  button:active {
+    transform: scale(0.93);
+  }
+
+  .record {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
+  .result {
+    font-size: clamp(18px, 1.9vw, 24px);
+    font-weight: 700;
+  }
+
+  .count {
+    display: block;
+    font: 400 clamp(76px, 12vw, 168px) / 0.95 var(--font-display);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 1.2vw, 16px);
+    max-width: 480px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    aspect-ratio: 1;
+    border: 3px solid #1b2b24;
+    border-radius: 50%;
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  li[data-landed='true'] {
+    background: #1b2b24;
+    transform: none;
+  }
+
+  svg {
+    display: block;
+    fill: none;
+    stroke: #f5d45e;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+
+  li[data-landed='true'] svg {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    li {
+      transition: none;
+    }
+  }
+</style>

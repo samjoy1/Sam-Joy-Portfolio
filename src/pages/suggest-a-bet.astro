@@ -1,0 +1,302 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/projects/suggest-a-bet.png';
+import buildABet from '../assets/suggest-a-bet/build-a-bet.png';
+import pickAMatch from '../assets/suggest-a-bet/pick-a-match.png';
+import seeTheRecord from '../assets/suggest-a-bet/see-the-record.png';
+import ExampleBet from '../components/ExampleBet.astro';
+import Phone from '../components/Phone.astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="suggest-a-bet by Sam Joy and Tom"
+  description="An app that lets you build a football bet and see how often it would actually have come in."
+  shareImage="/share-suggest-a-bet.png"
+  shareImageAlt="suggest-a-bet in big yellow letters on dark green"
+>
+  <header>
+    <a href="/">Sam Joy</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <h1><span>suggest-</span><wbr /><span>a-bet</span></h1>
+        <p class="lead">
+          Build a football bet and see how often it would actually have come in.
+        </p>
+        <p>
+          It’s a phone app I’m making with Tom. You pick a match, build the bet you’re thinking of,
+          and it goes back through the real results and counts every match where all of it happened.
+        </p>
+      </div>
+      <Image
+        class="icon"
+        src={icon}
+        alt=""
+        loading="eager"
+        widths={[200, 400, 800]}
+        sizes="(max-width: 640px) 200px, 34vw"
+        quality={95}
+      />
+    </section>
+
+    <ExampleBet />
+
+    <section class="screens">
+      <h2>How it works</h2>
+      <ul>
+        <li>
+          <Phone src={pickAMatch} alt="A list of Premier League matches with kick-off times." />
+          <h3>Pick a match</h3>
+          <p>The next week of Premier League matches.</p>
+        </li>
+        <li>
+          <Phone src={buildABet} alt="Bet options for Arsenal v Chelsea, each with a count out of 10. A bar at the bottom says 3 legs together, 2 out of 10." />
+          <h3>Build your bet</h3>
+          <p>
+            Results, goals, corners, cards, shots and players. Where a bookmaker shows odds, you see
+            how often it’s happened.
+          </p>
+        </li>
+        <li>
+          <Phone
+            src={seeTheRecord}
+            alt="A bet with three legs at 7 out of 10 each. All three together landed in 2 of 10."
+          />
+          <h3>See the record</h3>
+          <p>
+            How often the whole bet came in: over the last 10 matches, this season, and up to three
+            seasons.
+          </p>
+        </li>
+      </ul>
+      <p class="note">The numbers in these pictures are made up as an example.</p>
+    </section>
+
+    <section class="why">
+      <h2>Why we’re making it</h2>
+      <div class="columns">
+        <p>
+          It’s easy to remember the last-minute winner and forget all the dull 1–0s. That makes a
+          lot of bets feel more likely than they are, especially when you add a few together.
+        </p>
+        <p>
+          We wanted something that checks the feeling against what really happened, before you open
+          a betting app.
+        </p>
+      </div>
+      <dl>
+        <div>
+          <dt>It counts, it doesn’t predict</dt>
+          <dd>You get what happened. It doesn’t know who’s injured or how good the next team is.</dd>
+        </div>
+        <div>
+          <dt>No money from bookmakers</dt>
+          <dd>Not now and not later, so there’s no reason for it to push you into a bet.</dd>
+        </div>
+        <div>
+          <dt>No account, stakes or odds</dt>
+          <dd>You can save a bet to see how it turned out. It stays on your phone.</dd>
+        </div>
+        <div>
+          <dt>It says when it doesn’t know</dt>
+          <dd>If there are too few matches, or some data is missing, it tells you.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="making">
+      <div>
+        <h2>How it’s built</h2>
+        <p>
+          The app is React Native with Expo, so one set of code runs on iPhone and Android. Behind it
+          is a Python API and a Postgres database, and the server does all the counting.
+        </p>
+      </div>
+      <div>
+        <h2>Where it’s up to</h2>
+        <p>
+          The Premier League version works and we’re trying it out on our own phones. It isn’t open
+          to anyone else yet. More leagues are planned.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <span slot="footer">
+    18+. Please gamble responsibly. <a href="https://www.begambleaware.org">BeGambleAware.org</a>
+  </span>
+</Page>
+
+<style>
+  header {
+    padding: 10px var(--gutter);
+  }
+
+  header a {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--red);
+    font: 400 32px/1 var(--font-display);
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  header a:hover {
+    transform: rotate(-3deg) scale(1.06);
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px clamp(32px, 5vw, 80px);
+    overflow: hidden;
+    padding: clamp(36px, 5vw, 72px) var(--gutter);
+    background: #1b2b24;
+    color: #eef2ea;
+  }
+
+  .intro > div:first-child {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: grid;
+    gap: 20px;
+  }
+
+  .intro p {
+    max-width: 32em;
+  }
+
+  h1 {
+    color: #f5d45e;
+    font: 400 clamp(56px, 10.6vw, 176px) / 1.04 var(--font-display);
+  }
+
+  h1 span {
+    display: inline-block;
+  }
+
+  .intro .lead {
+    max-width: 22em;
+    font-size: clamp(21px, 2.2vw, 30px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .icon {
+    width: clamp(200px, 34vw, 480px);
+    height: auto;
+    margin-left: auto;
+    border-radius: 24%;
+    transform: rotate(9deg);
+  }
+
+  main :global(h2) {
+    font: 400 clamp(36px, 5.2vw, 76px) / 0.98 var(--font-display);
+    text-wrap: balance;
+  }
+
+  .screens {
+    padding: clamp(44px, 7vw, 96px) var(--gutter);
+    background: #ffffff;
+    color: #1b2b24;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 44px clamp(24px, 4vw, 56px);
+    margin: clamp(28px, 4vw, 52px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li:nth-child(1) :global(.phone) {
+    transform: rotate(-2deg);
+  }
+
+  li:nth-child(2) :global(.phone) {
+    transform: rotate(1.5deg);
+  }
+
+  li:nth-child(3) :global(.phone) {
+    transform: rotate(-1deg);
+  }
+
+  h3 {
+    margin: 26px 0 6px;
+    font: 400 28px/1.1 var(--font-display);
+  }
+
+  li p {
+    max-width: 21em;
+  }
+
+  .note {
+    margin-top: 36px;
+    font-size: 16px;
+  }
+
+  .why {
+    padding: clamp(44px, 7vw, 96px) var(--gutter);
+    background: #1b2b24;
+    color: #eef2ea;
+  }
+
+  .why h2 {
+    color: #f5d45e;
+  }
+
+  .columns {
+    display: grid;
+    gap: 16px;
+    max-width: 34em;
+    margin-top: 24px;
+    font-size: clamp(18px, 1.7vw, 22px);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 32px clamp(32px, 6vw, 88px);
+    margin: clamp(32px, 5vw, 60px) 0 0;
+  }
+
+  dt {
+    font: 400 26px/1.15 var(--font-display);
+  }
+
+  dd {
+    max-width: 28em;
+    margin: 6px 0 0;
+  }
+
+  .making {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 40px clamp(32px, 6vw, 88px);
+    padding: clamp(44px, 6vw, 80px) var(--gutter);
+    background: var(--red);
+    color: #ffffff;
+  }
+
+  .making h2 {
+    font-size: clamp(32px, 3.6vw, 50px);
+  }
+
+  .making p {
+    max-width: 30em;
+    margin-top: 14px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    header a {
+      transition: none;
+    }
+  }
+</style>
