@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+
+const { src, alt } = Astro.props;
+---
+
+<Image class="phone" {src} {alt} widths={[320, 640, 960]} sizes="(max-width: 640px) 236px, 300px" quality={85} />
+
+<style>
+  .phone {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    border: 8px solid #0d1511;
+    border-radius: 44px;
+    background: #0d1511;
+  }
+
+  @media (max-width: 640px) {
+    .phone {
+      width: min(100%, 236px);
+      border-width: 6px;
+      border-radius: 36px;
+    }
+  }
+</style>

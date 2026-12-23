@@ -3,6 +3,9 @@ order: 1
 name: suggest-a-bet
 summary: Build a football bet and see how often it would actually have come in.
 credit: With Tom, 2026. Ongoing.
+link:
+  url: /suggest-a-bet/
+  text: Read more
 picture: ../../assets/projects/suggest-a-bet.png
 pictureAlt: suggest-a-bet app icon
 tilt: 9

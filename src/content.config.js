@@ -12,7 +12,7 @@ const projects = defineCollection({
       name: z.string(),
       summary: z.string(),
       credit: z.string(),
-      link: z.url().optional(),
+      link: z.object({ url: z.string(), text: z.string() }).optional(),
       picture: image(),
       pictureAlt: z.string(),
       tilt: z.number(),
